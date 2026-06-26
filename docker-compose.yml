@@ -1,0 +1,51 @@
+name: deploykit
+
+services:
+  buildkit:
+    image: moby/buildkit
+    privileged: true
+    command: ["--addr", "tcp://0.0.0.0:1234"]
+    networks:
+      - app
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    environment:
+      - BUILDKIT_HOST=tcp://buildkit:1234
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - db-data:/data
+    networks:
+      - app
+    depends_on:
+      - buildkit
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    networks:
+      - app
+    depends_on:
+      - backend
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "2019:2019"
+      - "4000-4099:4000-4099"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile
+    networks:
+      - app
+    depends_on:
+      - backend
+      - frontend
+
+volumes:
+  db-data:
+
+networks:
+  app:
+    driver: bridge

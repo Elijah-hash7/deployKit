@@ -1,0 +1,55 @@
+# Dependency directories
+node_modules/
+**/node_modules/
+
+# Build and distribution directories
+dist/
+**/dist/
+dist-ssr/
+**/dist-ssr/
+out/
+**/out/
+build/
+**/build/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Diagnostic reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# TypeScript cache and build info
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+
+# Secrets / Environmental variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*
+*.env

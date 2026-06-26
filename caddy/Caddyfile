@@ -1,0 +1,11 @@
+{
+  admin 0.0.0.0:2019 {
+    origins localhost caddy backend
+  }
+}
+
+:80 {
+  reverse_proxy /deployments* backend:3001
+  reverse_proxy /health backend:3001
+  reverse_proxy * frontend:80
+}
